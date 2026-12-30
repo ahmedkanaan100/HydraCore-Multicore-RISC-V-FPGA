@@ -1,0 +1,8 @@
+rtl/cpu/rv32_core.v
+rtl/memory/hydra_program.v
+rtl/cache/hydra_msi.v
+rtl/soc/hydracore_soc.v
+rtl/peripherals/hydra_uart.v
+rtl/monitor/hydra_telemetry.v
+rtl/video/hydra_vga.v
+rtl/soc/hydracore_top.v

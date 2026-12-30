@@ -1,0 +1,51 @@
+# HydraCore TMU RGB888 DAC and J9 UART
+# Xilinx Spartan-3E XC3S500E-FG320, 50 MHz clock
+
+NET "CLK_50MHZ" LOC = "C9" | IOSTANDARD = LVCMOS25;
+NET "CLK_50MHZ" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 20 ns HIGH 50%;
+
+# Push buttons
+NET "BTN_EAST"  LOC = "H13" | IOSTANDARD = LVTTL | PULLDOWN;
+NET "BTN_SOUTH" LOC = "K17" | IOSTANDARD = LVTTL | PULLDOWN;
+
+# Slide switches
+NET "SW0" LOC = "L13" | IOSTANDARD = LVTTL | PULLUP;
+
+# VGA synchronization and pixel clock
+NET "Hsync"   LOC = "C5";
+NET "Vsync"   LOC = "D5";
+NET "DAC_Clk" LOC = "A4";
+
+# Blue channel
+NET "Bout<7>" LOC = "B16";
+NET "Bout<6>" LOC = "A16";
+NET "Bout<5>" LOC = "D14";
+NET "Bout<4>" LOC = "C14";
+NET "Bout<3>" LOC = "B14";
+NET "Bout<2>" LOC = "A14";
+NET "Bout<1>" LOC = "B13";
+NET "Bout<0>" LOC = "A13";
+
+# Green channel (these pins are shared with the board LEDs)
+NET "Gout<0>" LOC = "F9";
+NET "Gout<1>" LOC = "E9";
+NET "Gout<2>" LOC = "D11";
+NET "Gout<3>" LOC = "C11";
+NET "Gout<4>" LOC = "F11";
+NET "Gout<5>" LOC = "E11";
+NET "Gout<6>" LOC = "E12";
+NET "Gout<7>" LOC = "F12";
+
+# Red channel
+NET "Rout<0>" LOC = "A6";
+NET "Rout<1>" LOC = "B6";
+NET "Rout<2>" LOC = "E7";
+NET "Rout<3>" LOC = "F7";
+NET "Rout<4>" LOC = "D7";
+NET "Rout<5>" LOC = "C7";
+NET "Rout<6>" LOC = "F8";
+NET "Rout<7>" LOC = "E8";
+# UART connection to the board's J9 serial interface
+NET "UART_RX" LOC = "R7" | IOSTANDARD = LVTTL;
+NET "UART_TX" LOC = "M14" | IOSTANDARD = LVTTL | DRIVE = 8 | SLEW = SLOW;

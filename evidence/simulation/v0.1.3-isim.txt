@@ -1,0 +1,25 @@
+Transcribed from the lab console outputs shared by the developers, 2026-12-26.
+Xilinx ISim O.87xd, 1 ps resolution. Workstation paths omitted. This is a selected transcript, not an exported simulator log.
+
+RV32 CORE: PASS
+Stopped at time : 800 ns
+
+HYDRA MSI: PASS (directed + 256 seeded requests + readback)
+Stopped at time : 105160 ns
+
+HYDRA UART: PASS
+Stopped at time : 347370 ns
+
+HYDRA TELEMETRY: PASS
+Stopped at time : 24859960 ns
+
+VGA FRAME 0 h=50400 v=1600 cumulative_pixel_checks=647 failures=0
+VGA FRAME 1 h=50400 v=1600 cumulative_pixel_checks=1294 failures=0
+VGA FRAME 2 h=50400 v=1600 cumulative_pixel_checks=1941 failures=0
+HYDRA VGA: PASS (3 frames, 1941 pixel checks, all hexadecimal glyphs, both benchmark modes)
+Stopped at time : 50400091 ns
+
+MODE=0 CYCLES=      5521 RET0=       643 RET1=       643 HITS=       255 MISSES=       257 INVALIDATIONS=       256 WRITEBACKS=       255 BUSY=      4997 RESULT0=       128 RESULT1=       128 FAULT=0
+MODE=1 CYCLES=      2334 RET0=       643 RET1=       643 HITS=       510 MISSES=         2 INVALIDATIONS=         0 WRITEBACKS=         0 BUSY=      1556 RESULT0=       128 RESULT1=       128 FAULT=0
+HYDRACORE SOC: PASS
+Stopped at time : 198260 ns

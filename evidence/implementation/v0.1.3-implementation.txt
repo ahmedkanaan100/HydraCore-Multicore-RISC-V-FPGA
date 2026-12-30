@@ -1,0 +1,325 @@
+
+Started : "Translate".
+Running ngdbuild...
+Command Line: ngdbuild -intstyle ise -dd _ngo -nt timestamp -uc <PROJECT_ROOT>/constraints/hydracore_top.ucf -p xc3s500e-fg320-5 hydracore_top.ngc hydracore_top.ngd
+
+Command Line: <ISE_INSTALL>/bin/lin64/unwrapped/ngdbuild
+-intstyle ise -dd _ngo -nt timestamp -uc
+<PROJECT_ROOT>/constraints/hydracore_top.ucf -p
+xc3s500e-fg320-5 hydracore_top.ngc hydracore_top.ngd
+
+Reading NGO file
+"<PROJECT_ROOT>/build/ise/HydraCore/hydracore_top.ngc" ...
+Gathering constraint information from source properties...
+Done.
+
+Annotating constraints to design from ucf file
+"<PROJECT_ROOT>/constraints/hydracore_top.ucf" ...
+Resolving constraint associations...
+Checking Constraint Associations...
+Done...
+
+Checking expanded design ...
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+NGDBUILD Design Results Summary:
+  Number of errors:     0
+  Number of warnings:   0
+
+Writing NGD file "hydracore_top.ngd" ...
+Total REAL time to NGDBUILD completion:  5 sec
+Total CPU time to NGDBUILD completion:   3 sec
+
+Writing NGDBUILD log file "hydracore_top.bld"...
+
+NGDBUILD done.
+
+Process "Translate" completed successfully
+
+Started : "Map".
+Running map...
+Command Line: map -intstyle ise -p xc3s500e-fg320-5 -cm area -ir off -pr off -c 100 -o hydracore_top_map.ncd hydracore_top.ngd hydracore_top.pcf
+Using target part "3s500efg320-5".
+Mapping design into LUTs...
+Running directed packing...
+WARNING:Pack:266 - The function generator soc/c0/pc_mux0000<10>22_SW1 failed to
+   merge with F5 multiplexer soc/c0/pc_mux0000<1>11_SW3.  There is a conflict
+   for the FXMUX.  The design will exhibit suboptimal timing.
+Running delay-based LUT packing...
+Running related packing...
+Updating timing models...
+WARNING:PhysDesignRules:812 - Dangling pin <DOA14> on
+   block:<soc/fabric/Mram_memory2.A>:<RAMB16_RAMB16A>.
+WARNING:PhysDesignRules:812 - Dangling pin <DOA15> on
+   block:<soc/fabric/Mram_memory2.A>:<RAMB16_RAMB16A>.
+
+Design Summary:
+Number of errors:      0
+Number of warnings:    3
+Logic Utilization:
+  Number of Slice Flip Flops:         1,571 out of   9,312   16%
+  Number of 4 input LUTs:             5,001 out of   9,312   53%
+Logic Distribution:
+  Number of occupied Slices:          3,043 out of   4,656   65%
+    Number of Slices containing only related logic:   3,043 out of   3,043 100%
+    Number of Slices containing unrelated logic:          0 out of   3,043   0%
+      *See NOTES below for an explanation of the effects of unrelated logic.
+  Total Number of 4 input LUTs:       5,380 out of   9,312   57%
+    Number used as logic:             4,872
+    Number used as a route-thru:        379
+    Number used for 32x1 RAMs:          128
+      (Two LUTs used per 32x1 RAM)
+    Number used as Shift registers:       1
+
+  The Slice Logic Distribution report is not meaningful if the design is
+  over-mapped for a non-slice resource or if Placement fails.
+
+  Number of bonded IOBs:                 33 out of     232   14%
+  Number of RAMB16s:                      2 out of      20   10%
+  Number of BUFGMUXs:                     1 out of      24    4%
+
+Average Fanout of Non-Clock Nets:                4.09
+
+Peak Memory Usage:  835 MB
+Total REAL time to MAP completion:  7 secs 
+Total CPU time to MAP completion:   5 secs 
+
+NOTES:
+
+   Related logic is defined as being logic that shares connectivity - e.g. two
+   LUTs are "related" if they share common inputs.  When assembling slices,
+   Map gives priority to combine logic that is related.  Doing so results in
+   the best timing performance.
+
+   Unrelated logic shares no connectivity.  Map will only begin packing
+   unrelated logic into a slice once 99% of the slices are occupied through
+   related logic packing.
+
+   Note that once logic distribution reaches the 99% level through related
+   logic packing, this does not mean the device is completely utilized.
+   Unrelated logic packing will then begin, continuing until all usable LUTs
+   and FFs are occupied.  Depending on your timing budget, increased levels of
+   unrelated logic packing may adversely affect the overall timing performance
+   of your design.
+
+Mapping completed.
+See MAP report file "hydracore_top_map.mrp" for details.
+
+Process "Map" completed successfully
+
+Started : "Place & Route".
+Running par...
+Command Line: par -w -intstyle ise -ol high -t 1 hydracore_top_map.ncd hydracore_top.ncd hydracore_top.pcf
+
+
+
+Constraints file: hydracore_top.pcf.
+Loading device for application Rf_Device from file '3s500e.nph' in environment <ISE_INSTALL>/.
+   "hydracore_top" is an NCD, version 3.2, device xc3s500e, package fg320, speed -5
+
+Initializing temperature to 85.000 Celsius. (default - Range: -40.000 to 100.000 Celsius)
+Initializing voltage to 1.140 Volts. (default - Range: 1.140 to 1.320 Volts)
+
+
+Device speed data version:  "PRODUCTION 1.27 2012-01-07".
+
+
+Design Summary Report:
+
+ Number of External IOBs                          33 out of 232    14%
+
+   Number of External Input IOBs                  5
+
+      Number of External Input IBUFs              5
+        Number of LOCed External Input IBUFs      5 out of 5     100%
+
+
+   Number of External Output IOBs                28
+
+      Number of External Output IOBs             28
+        Number of LOCed External Output IOBs     28 out of 28    100%
+
+
+   Number of External Bidir IOBs                  0
+
+
+   Number of BUFGMUXs                        1 out of 24      4%
+   Number of RAMB16s                         2 out of 20     10%
+   Number of Slices                       3043 out of 4656   65%
+      Number of SLICEMs                    101 out of 2328    4%
+
+
+
+Overall effort level (-ol):   High 
+Placer effort level (-pl):    High 
+Placer cost table entry (-t): 1
+Router effort level (-rl):    High 
+
+Starting initial Timing Analysis.  REAL time: 3 secs 
+Finished initial Timing Analysis.  REAL time: 3 secs 
+
+
+Starting Placer
+Total REAL time at the beginning of Placer: 4 secs 
+Total CPU  time at the beginning of Placer: 2 secs 
+
+Phase 1.1  Initial Placement Analysis
+Phase 1.1  Initial Placement Analysis (Checksum:a78a5301) REAL time: 4 secs 
+
+Phase 2.7  Design Feasibility Check
+Phase 2.7  Design Feasibility Check (Checksum:a78a5301) REAL time: 4 secs 
+
+Phase 3.31  Local Placement Optimization
+Phase 3.31  Local Placement Optimization (Checksum:a78a5301) REAL time: 4 secs 
+
+Phase 4.2  Initial Clock and IO Placement
+
+Phase 4.2  Initial Clock and IO Placement (Checksum:15133561) REAL time: 6 secs 
+
+Phase 5.30  Global Clock Region Assignment
+Phase 5.30  Global Clock Region Assignment (Checksum:15133561) REAL time: 6 secs 
+
+Phase 6.36  Local Placement Optimization
+Phase 6.36  Local Placement Optimization (Checksum:15133561) REAL time: 6 secs 
+
+Phase 7.8  Global Placement
+...............
+...................................................................................
+................
+....................................................................................................................
+................
+.....................
+..............
+Phase 7.8  Global Placement (Checksum:c9ca52c6) REAL time: 16 secs 
+
+Phase 8.5  Local Placement Optimization
+Phase 8.5  Local Placement Optimization (Checksum:c9ca52c6) REAL time: 16 secs 
+
+Phase 9.18  Placement Optimization
+Phase 9.18  Placement Optimization (Checksum:642a8b9d) REAL time: 20 secs 
+
+Phase 10.5  Local Placement Optimization
+Phase 10.5  Local Placement Optimization (Checksum:642a8b9d) REAL time: 20 secs 
+
+Total REAL time to Placer completion: 20 secs 
+Total CPU  time to Placer completion: 19 secs 
+Writing design to file hydracore_top.ncd
+
+
+
+Starting Router
+
+
+     REAL time: 24 secs 
+Phase  1  : 23533 unrouted; 
+Phase  2  : 22334 unrouted;      REAL time: 24 secs 
+
+Phase  3  : 6062 unrouted;      REAL time: 26 secs 
+
+Phase  4  : 6062 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 26 secs 
+
+Phase  5  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 29 secs 
+
+Updating file: hydracore_top.ncd with current fully routed design.
+
+Phase  6  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 33 secs 
+
+Phase  7  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 33 secs 
+
+Phase  8  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 35 secs 
+
+Total REAL time to Router completion: 35 secs 
+Total CPU time to Router completion: 32 secs 
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+Generating "PAR" statistics.
+
+**************************
+Generating Clock Report
+**************************
+
++---------------------+--------------+------+------+------------+-------------+
+|        Clock Net    |   Resource   |Locked|Fanout|Net Skew(ns)|Max Delay(ns)|
++---------------------+--------------+------+------+------------+-------------+
+|     CLK_50MHZ_BUFGP | BUFGMUX_X1Y11| No   | 1143 |  0.076     |  0.178      |
++---------------------+--------------+------+------+------------+-------------+
+
+* Net Skew is the difference between the minimum and maximum routing
+only delays for the net. Note this is different from Clock Skew which
+is reported in TRCE timing report. Clock Skew is the difference between
+the minimum and maximum path delays which includes logic delays.
+
+* The fanout is the number of component pins not the individual BEL loads,
+for example SLICE loads not FF loads.
+
+Timing Score: 0 (Setup: 0, Hold: 0, Component Switching Limit: 0)
+
+Asterisk (*) preceding a constraint indicates it was not met.
+   This may be due to a setup or hold violation.
+
+----------------------------------------------------------------------------------------------------------
+  Constraint                                |    Check    | Worst Case |  Best Case | Timing |   Timing   
+                                            |             |    Slack   | Achievable | Errors |    Score   
+----------------------------------------------------------------------------------------------------------
+  TS_clk = PERIOD TIMEGRP "clk" 20 ns HIGH  | SETUP       |     0.739ns|    19.261ns|       0|           0
+  50%                                       | HOLD        |     0.806ns|            |       0|           0
+----------------------------------------------------------------------------------------------------------
+
+
+All constraints were met.
+
+
+Generating Pad Report.
+
+All signals are completely routed.
+
+Total REAL time to PAR completion: 38 secs 
+Total CPU time to PAR completion: 34 secs 
+
+Peak Memory Usage:  857 MB
+
+Placement: Completed - No errors found.
+Routing: Completed - No errors found.
+Timing: Completed - No errors found.
+
+Number of error messages: 0
+Number of warning messages: 0
+Number of info messages: 0
+
+Writing design to file hydracore_top.ncd
+
+
+
+PAR done!
+
+Process "Place & Route" completed successfully
+
+Started : "Generate Post-Place & Route Static Timing".
+Running trce...
+Command Line: trce -intstyle ise -v 3 -s 5 -n 3 -fastpaths -xml hydracore_top.twx hydracore_top.ncd -o hydracore_top.twr hydracore_top.pcf
+Loading device for application Rf_Device from file '3s500e.nph' in environment
+<ISE_INSTALL>/.
+   "hydracore_top" is an NCD, version 3.2, device xc3s500e, package fg320, speed
+-5
+
+Analysis completed Sat Dec 26 17:07:27 2026
+--------------------------------------------------------------------------------
+
+Generating Report ...
+
+Number of warnings: 0
+Total time: 7 secs 
+
+Process "Generate Post-Place & Route Static Timing" completed successfully

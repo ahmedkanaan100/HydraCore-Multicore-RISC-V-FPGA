@@ -1,0 +1,6 @@
+tb/unit/rv32_core_tb.v
+tb/unit/hydra_msi_tb.v
+tb/system/hydracore_soc_tb.v
+tb/unit/hydra_uart_tb.v
+tb/unit/hydra_vga_tb.v
+tb/unit/hydra_telemetry_tb.v

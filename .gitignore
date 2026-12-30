@@ -1,0 +1,24 @@
+# Build products / simulator output
+/build/
+/reports/
+/evidence/local-sim/
+*.vvp
+*.vcd
+*.wdb
+*.xise
+*.gise
+*.ngc
+*.ngd
+*.ncd
+*.bit
+*.bgn
+*.ise
+*.jou
+*.log
+_xmsgs/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+hydra_telemetry.csv
