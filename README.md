@@ -6,9 +6,9 @@
 
 HydraCore is a two-core RISC-V-oriented SoC implemented in Verilog on a Spartan-3E FPGA. Each processor has a private L1 data cache. A shared controller keeps the caches coherent, arbitrates memory requests and counts real hardware events. The demo runs the same counter workload twice, showing how moving two independent variables onto separate cache lines reduces execution cycles by **57.73% (2.37× speedup)** without changing clock frequency or the amount of work.
 
-**[View hardware photo](assets/hardware.jpg)** · [Try the recorded dashboard](#try-it-without-a-board) · [Review the measurements](docs/VALIDATION.md) · [Build on hardware](docs/ISE_LAB.md)
+**[▶ Watch the hardware demo on YouTube](https://youtu.be/dkzwlg7HtnM)** · [Try the recorded dashboard](#try-it-without-a-board) · [Review the measurements](docs/VALIDATION.md) · [Build on hardware](docs/ISE_LAB.md)
 
-[![HydraCore running on the FPGA between the hardware-driven VGA screen and the browser telemetry dashboard](assets/hardware.jpg)](assets/hardware.jpg)
+[![HydraCore running on the FPGA between the hardware-driven VGA screen and the browser telemetry dashboard](assets/hardware.jpg)](https://youtu.be/dkzwlg7HtnM)
 
 ## Why does moving a counter make the processor system faster?
 
